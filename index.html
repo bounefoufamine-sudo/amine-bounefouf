@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8">
+    <title>University Website</title>
+<style>
+:root {
+    --theme-color: #198754;
+}
+.welcome-title {
+   color: var(--theme-color);
+   text-align: center;
+   font-size: 38px;
+   font-weight: bold;
+}
+.section-title {
+    color: var(--theme-color);
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 30px 0 15px;
+}
+.description-box {
+    background-color: #F4F7FB;
+    border-left: 5px solid var(--theme-color);
+    padding: 20px;
+    margin: 20px auto;
+    width: 85%;
+    border-radius: 10px;
+    line-height: 1.8;
+    font-size: 17px;
+    color: #333333;
+}
+body {
+    background-color: white;
+    color: black;
+    transition: 0.3s;
+}
+.dark-mode {
+    background-color: #222;
+    color: white;
+} 
+.theme-switcher {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    display: flex;
+    gap: 5px;
+    padding: 5px;
+    background: #eeeeee;
+    border-radius: 30px;
+}
+.theme-switcher button {
+    border: none;
+    padding: 9px 15px;
+    border-radius: 25px;
+    background: transparent; 
+    color: #333333;
+    cursor: pointer;
+    font-size: 14px;
+}
+.theme-switcher button.active {
+    background: white;
+    color: #111111;
+    font-weight: bold;
+}
+form label {
+    color: var(--theme-color);
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+     <div class="theme-switcher">
+        <button type="button" id="lightBtn" class="active" onclick="changeMode('light')">
+            Light
+        </button>
+        <button type="button" id="darkBtn" onclick="changeMode('dark')">
+            Dark
+        </button> 
+        <button type="button" onclick="changeTheme('#198754')">Green</button>
+        <button type="button" onclick="changeTheme('#1677D2')">Blue</button>
+        <button type="button" onclick="changeTheme('#DC3545')">Red</button>
+     </div>
+
+    <center>
+        <img src="logo.png" width="120" alt="University Logo">
+        <h1 class="welcome-title">
+            Welcome to our University
+        </h1>
+        <h2>Discover our University</h2>
+        <iframe
+              width="560"
+              height="315"
+              src="https://www.youtube.com/embed/EcKLnL8JL4E"
+              title="University of Tipaza Video"
+              allowfullscreen>
+        </iframe>
+    </center> 
+    <h2 class="section-title">About Our University</h2>
+    <p class="description-box">University Introduction:
+
+Tipaza University is a public institution with a scientific, cultural, and professional character, enjoying legal personality and financial independence. It was promoted to university status according to Executive Decree No. 25-267 dated October 7, 2025, which established Tipaza University.
+
+Tipaza University was originally founded under Executive Decree No. 11-302 dated 22 Ramadan 1432, corresponding to August 22, 2011, as a university center. It has been named after Abdullah Mersli since November 1, 2014. He was a fighter from the historical Fourth Wilaya, with the revolutionary name “Abdelmonem.” He was born in the city of Tenes on February 22, 1918, studied at Zitouna in Tunisia, joined the liberation revolution in 1957 within the second sector of the Fourth Wilaya, where he was tasked with media duties until independence, later worked as a teacher and then as a court clerk in Tenes Court in Chlef Province. He passed away on June 19, 2000.
+
+Tipaza University is located in the upper part of the city of Tipaza on the banks of Wadi Marzouq and spans an area of 28 hectares.
+
+    </p>
+<h2 class="section-title">Student Information</h2>
+<form>
+    <label for="firstName">First Name:</label><br>
+    <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+    <br></br>
+
+    <label for="lastName">Last Name:</label><br>
+    <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+    <br></br>
+
+    <label for="specialty">Field of Study:</label><br>
+    <input type="text" id="specialty" name="specialty" placeholder="Enter your field of study" required>
+    <br></br>
+
+    <label for="registration">Registration Number:</label><br>
+    <input type="text" id="registration" name="registration" placeholder="Enter your registration number" required>
+    <br></br>
+    <button type="submit">Submit</button>
+
+</form>
+<script>
+function changeMode(mode) {
+    document.body.classList.toggle("dark-mode", mode === "dark");
+    document.getElementById("lightBtn").classList.toggle("active", mode === "light",);
+    document.getElementById("darkBtn").classList.toggle("active", mode === "dark");
+}
+function changeTheme(color) {
+    document.documentElement.style.setProperty('--theme-color', color);
+}
+</script>
+</body>
+</html>
